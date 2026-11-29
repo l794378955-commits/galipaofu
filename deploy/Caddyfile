@@ -1,0 +1,10 @@
+{$CARE_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 82MB
+    }
+    reverse_proxy app:8787 {
+        flush_interval -1
+    }
+    header Strict-Transport-Security "max-age=31536000"
+}

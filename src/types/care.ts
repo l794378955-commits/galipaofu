@@ -1,0 +1,17 @@
+export type CleanMode = 'A_LOCAL_MOP' | 'B_WHOLE_SWEEP';
+export type TaskPhase = 'entry' | 'pets' | 'devices' | 'cleaning' | 'exit';
+export type TaskBadgeKind = 'routine' | 'extra' | 'maintenance' | 'critical';
+export interface MediaPlaceholder { id:string; kind:'video'|'image'; title:string; sourceHint:string; status:'placeholder'|'ready'; url?:string; posterUrl?:string; subtitleUrl?:string; note?:string; }
+export interface TaskStep { id:string; text:string; warning?:string; }
+export interface CareTask { id:string; phase:TaskPhase; title:string; summary:string; badgeText:string; badgeKind:TaskBadgeKind; appliesToMode?:CleanMode[]; requiresOwnerRemote?:boolean; safetyGate?:'litter_double_ok'|'door_lock_check'|'narwal_floor_safe'; steps:TaskStep[]; mediaIds:string[]; visitId?:string; }
+export interface VisitScheduleItem { visitId:string; visitNumber:number; date:string; weekday:string; recommendedWindow:string; cleanMode:CleanMode; kind?:'regular'|'check'; maintenanceFlags:{washFountain:boolean;refillLitterPlanned:boolean;replaceFilter:boolean}; customNotes?:string; disabledTaskIds?:string[]; taskOverrides?:Record<string,Partial<Pick<CareTask,'title'|'summary'|'steps'>>>; }
+export interface CatProfile { id:string;name:string;breedDesc:string;genderAge:string;touchRule:string;touchLevel:'caution'|'gentle';careNotes:string[];mediaId:string;pendingConfirmNote?:string; }
+export interface SupplyLocation { id:string;zone:string;items:{name:string;detail:string;priorityNote?:string}[];mediaId?:string;mediaIds?:string[]; }
+export interface DeviceGuide { id:string;name:string;model:string;summary:string;criticalRule?:string;sections:{title:string;bullets:string[];mediaIds:string[]}[]; }
+export interface IssueRecord { id:string;tag:string;note:string;createdAt:string;resolved?:boolean;resolution?:string; }
+export interface Attachment { id:string;name:string;category:'water_before'|'feedback';url:string;kind:'image'|'video'; }
+export interface VisitProgress { completedTaskIds:string[];litterRefilledThisVisit:boolean;doubleOkConfirmed:boolean;litterResetConfirmed:boolean;narwalModule:string;doorLockConfirmed:boolean;narwalFloorConfirmed:boolean;remoteConfirmedIds:string[];issues:IssueRecord[];updatedAt:string;status:'in_progress'|'completed'|'deferred';waterBefore:string;grooming:{curry:string;puff:string};groomingReason:string;notes:string;attachments:Attachment[];completedAt:string|null;maintenanceCompletedDates?:Record<string,string>;taskSnapshot?:CareTask[];visitSnapshot?:VisitScheduleItem; }
+export interface PortalSettings { waterEveryVisits:number;filterDays:number;litterDays:number;lastFilterDate:string;lastLitterDate:string;lastWaterDate:string;waterTopupRule:string;taurinePlan:string;reminderTime:string;narwalModule:'unknown'|'sweep'|'mop';narwalState:'unknown'|'idle'|'running'|'pending'; }
+export interface PortalStoreState { activeVisitId:string;temporaryNotice:string;visits:VisitScheduleItem[];customTasks:CareTask[];routineTasks:CareTask[];progressByVisit:Record<string,VisitProgress>;settings:PortalSettings;guides:DeviceGuide[];cats:CatProfile[];supplies:SupplyLocation[];media:Record<string,MediaPlaceholder>;pendingItems:string[]; }
+export interface Notification { id:number;kind:string;visitId:string|null;message:string;createdAt:string;resolvedAt:string|null;delivery:string; }
+export interface SessionUser { username:string;role:'owner'|'sitter'; }
